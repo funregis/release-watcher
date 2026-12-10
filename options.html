@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Release Watcher — Options</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="options">
+  <h1>Release Watcher — Options</h1>
+
+  <section>
+    <h2>Ajouter des dépôts</h2>
+    <textarea id="inputs" placeholder="Une URL ou « owner/repo » par ligne, ex. :
+https://github.com/adriadam10/mkw-recomp/releases
+https://gitlab.com/groupe/projet
+https://codeberg.org/owner/repo"></textarea>
+    <div class="row">
+      <label>Forge
+        <select id="provider">
+          <option value="auto">Détection auto</option>
+          <option value="github">GitHub / GitHub Enterprise</option>
+          <option value="gitlab">GitLab</option>
+          <option value="gitea">Gitea / Forgejo</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="pre"> Inclure les pré-versions</label>
+      <label>Filtre d'asset (regex, optionnel)
+        <input type="text" id="pattern" placeholder="ex. win.*x64.*\.zip$" size="22">
+      </label>
+      <button class="primary" id="add">Ajouter</button>
+    </div>
+    <div id="msg"></div>
+  </section>
+
+  <section>
+    <h2>Dépôts suivis</h2>
+    <table>
+      <thead>
+        <tr><th>Dépôt</th><th>Dernière release / asset Windows</th><th title="Version que tu as téléchargée (remplie automatiquement au clic sur ⬇, modifiable)">Ma version</th><th>Pré-versions</th><th>Filtre d'asset</th><th></th></tr>
+      </thead>
+      <tbody id="repos"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Réglages</h2>
+    <div class="grid">
+      <label for="interval">Vérifier toutes les</label>
+      <div><input type="number" id="interval" min="0.25" step="0.25" style="width:90px"> heure(s)</div>
+      <label for="token">Token GitHub (optionnel)</label>
+      <div>
+        <input type="password" id="token" style="width:100%" autocomplete="off" placeholder="github_pat_… (lecture seule, aucun scope requis pour les dépôts publics)">
+        <div class="muted">Sans token : 60 requêtes/heure. Avec : 5 000. Stocké localement dans le navigateur.</div>
+      </div>
+      <label for="notify">Notifications</label>
+      <div><label><input type="checkbox" id="notify"> Afficher une notification à chaque nouvelle release</label></div>
+    </div>
+    <div class="row"><button class="primary" id="save">Enregistrer</button><span id="saved" class="ok"></span></div>
+  </section>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

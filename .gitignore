@@ -1,0 +1,7 @@
+# Fichiers locaux
+.claude/
+_test.html
+Thumbs.db
+desktop.ini
+*.crx
+*.pem

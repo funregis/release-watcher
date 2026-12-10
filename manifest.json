@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Release Watcher",
+  "version": "1.0.0",
+  "description": "Surveille les releases de vos dépôts Git (GitHub, GitLab, Gitea/Forgejo) et propose le téléchargement de l'asset Windows.",
+  "permissions": ["storage", "alarms", "notifications"],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://gitlab.com/*",
+    "https://codeberg.org/*"
+  ],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Release Watcher",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
